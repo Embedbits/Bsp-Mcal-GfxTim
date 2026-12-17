@@ -14,7 +14,12 @@ This README is the landing page and the **specification of the interface** (mast
 own README with everything that is specific to the family: the instances of the device, their settings and the status of
 the implementation.
 
-> **Status: design.** No implementation exists yet, the interface below is a proposal. Stories and branches follow.
+> **Status STM32H5 (branch `Dev/STM32H5`, Story AB#1593):** the module is implemented for the STM32H5E4 / H5E5 / H5F4 /
+> H5F5 lines (the only ones with `GFXTIM`); on the other H5 lines every function returns `GFXTIM_REQUEST_ERROR`. Unit
+> tests run on all 12 STM32H5 lines (the peripheral tests are ignored where `GFXTIM` is missing), integration tests are
+> compiled but not run on hardware (no board has the peripheral). Deviation from the proposal below: the function
+> `GfxTim_Set_WatchdogRefresh` (reload of the running watchdog) is added to the interface. The other families keep the
+> proposal.
 
 ---
 
@@ -69,7 +74,7 @@ master.
 
 | Family | Branch | Timer | Status |
 |---|---|---|---|
-| STM32H5 | `Dev/STM32H5` | `GFXTIM` on the STM32H5E / H5F lines: frame and line clock generator, one absolute frame counter with a compare channel, two auto-reload relative frame counters, a line timer with two compare channels, the tearing-effect management, four event generators with the trigger outputs, one watchdog | planned (first) |
+| STM32H5 | `Dev/STM32H5` | `GFXTIM` on the STM32H5E / H5F lines: frame and line clock generator, one absolute frame counter with a compare channel, two auto-reload relative frame counters, a line timer with two compare channels, the tearing-effect management, four event generators with the trigger outputs, one watchdog | implemented (local branch, hardware not tested) |
 | STM32U5 | `Dev/STM32U5` | `GFXTIM` on the lines with the graphics | planned |
 | STM32H7 | `Dev/STM32H7` | device dependent | planned |
 | STM32U3 | `Dev/STM32U3` | device dependent | planned |
@@ -89,7 +94,7 @@ parameters (for example a trigger target that the device does not have).
 | Timers | `GfxTim_Set_AbsoluteCompare`, `GfxTim_Get_AbsoluteFrame`, `GfxTim_Set_RelativeTimer`, `GfxTim_Set_LineCompare`, `GfxTim_Get_LinePosition` |
 | Tearing effect | `GfxTim_Set_TearingEffectConfig`, `GfxTim_Get_TearingEffectPeriod` |
 | Events and triggers | `GfxTim_Set_EventActive`, `GfxTim_Set_EventInactive`, `GfxTim_Set_TriggerOutput` |
-| Watchdog | `GfxTim_Set_WatchdogConfig`, `GfxTim_Set_WatchdogActive`, `GfxTim_Set_WatchdogInactive` |
+| Watchdog | `GfxTim_Set_WatchdogConfig`, `GfxTim_Set_WatchdogActive`, `GfxTim_Set_WatchdogInactive`, `GfxTim_Set_WatchdogRefresh` |
 | Interrupts | `GfxTim_Set_IrqPriority` / `Get`, the callbacks are a part of the configuration |
 | Pins | `GfxTim_InitTearingEffectGpio` |
 
